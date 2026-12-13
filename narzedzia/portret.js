@@ -1,4 +1,4 @@
-// Zamienia zdjęcie w portret w stylu ilustracji ze strony i wstawia go na plakat.
+// Zamienia zdjęcie w portret w stylu ilustracji ze strony i zapisuje ją w img/.
 // Użycie: npm run portret -- zdjecia/mateusz.jpg [--z-psem] [--bez-wycinania]
 //   --z-psem  na zdjęciu są dwa obiekty (człowiek i pies): każdy dostaje osobny plik
 const fs = require('fs');
@@ -102,14 +102,6 @@ async function save(part, name, maxWidth, maxHeight) {
   return { width, height };
 }
 
-// podmienia obrazek o danej klasie w index.html
-function place(className, name, alt, size) {
-  const page = path.join(root, 'index.html');
-  const tag = new RegExp(`<img class="${className}"[^>]*>`);
-  fs.writeFileSync(page, fs.readFileSync(page, 'utf8').replace(tag,
-    `<img class="${className}" src="img/${name}.webp" alt="${alt}" width="${size.width}" height="${size.height}" loading="lazy">`));
-}
-
 (async () => {
   const file = process.argv.slice(2).find(a => !a.startsWith('--'));
   const split = process.argv.includes('--z-psem');
@@ -118,9 +110,9 @@ function place(className, name, alt, size) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'portret-'));
   try {
     const [person, dog] = await cutout(path.resolve(file), tmp, process.argv.includes('--bez-wycinania'), split);
-    place('poster-hero', 'mateusz', 'Ilustrowany portret Mateusza Pileckiego', await save(person, 'mateusz', 820, 1100));
-    if (dog) place('poster-dog lab', 'labrador', 'Labrador, ilustracja', await save(dog, 'labrador', 720, 560));
-    console.log('Gotowe. Sprawdź index.html w przeglądarce.');
+    await save(person, 'mateusz', 820, 1100);
+    if (dog) await save(dog, 'labrador', 720, 560);
+    console.log('Gotowe. Pliki są w img/.');
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

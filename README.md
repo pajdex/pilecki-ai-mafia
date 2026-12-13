@@ -6,34 +6,22 @@ Jednostronicowa strona grupy mentoringowej „Pilecki AI Mafia” — rodziny lu
 
 ## Co jest na stronie
 
-- filmowy ekran startowy: warstwy miasta o zachodzie, mgła, odbicia w mokrym asfalcie, ziarno i flary,
-- plakat szefa rodziny z labradorem i border collie,
+- na górze ilustracja z Mateuszem, labradorem i border collie,
 - sekcje: Rodzina, Misje (6 kart z poziomem trudności), Szef, Zasady rodziny, FAQ,
 - przycisk „Dołącz do rodziny” z animacją „Misja zaliczona”,
 - pasek z gwiazdkami i licznikiem, które rosną w miarę czytania strony,
-- intro jak ekran ładowania (klik lub klawisz pomija), paralaksa miasta i animacje przy przewijaniu,
+- intro jak ekran ładowania (klik lub klawisz pomija), animacje przy przewijaniu,
 - na komputerze kursor-celownik ze śladem i karty misji przechylane w 3D, na telefonie iskry po dotknięciu.
 
 ## Technika
 
-Czysty HTML, CSS i JavaScript, bez budowania. Wystarczy otworzyć `index.html`. Grafiki są własne (SVG i warstwy malowane skryptem `npm run miasto`), fonty Anton i Barlow pochodzą z Google Fonts. Strona działa na telefonie i komputerze oraz przy włączonym „ogranicz ruch” wyłącza animacje, ekran ładowania i własny kursor.
+Czysty HTML, CSS i JavaScript, bez budowania. Wystarczy otworzyć `index.html`. Ilustracje misji to własne SVG, fonty Anton i Barlow pochodzą z Google Fonts. Strona działa na telefonie i komputerze oraz przy włączonym „ogranicz ruch” wyłącza animacje, ekran ładowania i własny kursor.
 
-## Portret na plakacie
+## Ilustracja na górze
 
-Na plakacie jest ilustracja zrobiona ze zdjęcia z labradorem; border collie jest narysowany ręcznie (`img/border-collie.svg`). Żeby podmienić zdjęcie:
+To `img/szef.webp` i mniejsza `img/szef-maly.webp`. Żeby ją podmienić, zapisz nową pod tymi nazwami (WebP, szerokość 1600 i 900 px).
 
-1. Wrzuć plik do `zdjecia/` (JPG, PNG lub HEIC), dobrze oświetlony, z wyraźnie widoczną postacią.
-2. W folderze projektu uruchom:
-
-```sh
-npm install
-npm run portret -- zdjecia/mateusz.jpg            # sam człowiek
-npm run portret -- zdjecia/mateusz.jpg --z-psem   # człowiek i pies, każdy osobno
-```
-
-3. Obejrzyj `index.html` w przeglądarce, potem: `git add img index.html && git commit -m "Portret szefa" && git push origin HEAD:main`.
-
-Skrypt wycina tło (na macOS, lokalnie, bez wysyłania zdjęcia gdziekolwiek), posteryzuje, rysuje kontury i koloruje w stylu strony, a wynik zmniejsza do WebP. Na innym systemie podaj PNG z usuniętym tłem (bez `--z-psem`). Foldery `zdjecia/` i `zrodla/` nie trafiają do repozytorium.
+Skrypt `npm run portret -- zdjecia/plik.jpg [--z-psem]` przerabia zwykłe zdjęcie na styl ilustracji (wycięcie tła na macOS, posteryzacja, kontury) i zapisuje wynik w `img/`. Foldery `zdjecia/` i `zrodla/` nie trafiają do repozytorium.
 
 ## Do uzupełnienia
 

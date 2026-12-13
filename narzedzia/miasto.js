@@ -13,7 +13,6 @@ const save = (name, url) => fs.writeFileSync(path.join(out, name), Buffer.from(u
     const layers = await page.evaluate(([a, b]) => window.render(a, b), [w, h]);
     for (const [name, url] of Object.entries(layers)) save(`${name}${suffix}.webp`, url);
   }
-  save('plakat-tlo.webp', await page.evaluate(() => window.poster()));
   save('ziarno.png', await page.evaluate(() => window.grain()));
   await browser.close();
 })();

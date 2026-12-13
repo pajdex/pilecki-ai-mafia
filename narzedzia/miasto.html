@@ -221,11 +221,6 @@ function vgradH(g, x0, x1, col) { const l = g.createLinearGradient(x0, 0, x1, 0)
 
 const Q = { niebo: .86, ulica: .82 };
 window.render = (W, H) => Object.fromEntries(Object.entries(layers(W, H)).map(([n, c]) => [n, c.toDataURL('image/webp', Q[n] || .84)]));
-// tło plakatu: ta sama panorama w kadrze okładki
-window.poster = () => { const l = layers(900, 1350, true), c = canvas(900, 1350), g = c.getContext('2d');
-  for (const n of ['niebo', 'daleko', 'srodek', 'blisko', 'ulica']) g.drawImage(l[n], 0, 0);
-  g.fillStyle = 'rgba(4,14,28,.22)'; g.fillRect(0, 0, 900, 1350);
-  return c.toDataURL('image/webp', .86); };
 window.grain = () => { const c = canvas(180, 180), g = c.getContext('2d'), d = g.createImageData(180, 180);
   for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() < .5 ? 0 : 255; d.data[i] = d.data[i+1] = d.data[i+2] = v; d.data[i+3] = Math.random() * 34; }
   g.putImageData(d, 0, 0); return c.toDataURL('image/png'); };

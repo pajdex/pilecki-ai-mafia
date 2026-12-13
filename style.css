@@ -116,7 +116,7 @@ details p{padding-bottom:22px}
 
 @media (min-width:860px){
   .family{grid-template-columns:1fr 1fr;align-items:center;gap:64px;padding-block:112px}
-  .boss{grid-template-columns:minmax(0,500px) 1fr;gap:64px;padding-block:112px}
+  .boss{gap:56px;padding-block:112px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -213,18 +213,17 @@ h1:hover span{text-shadow:2px 2px 0 var(--pink),4px 4px 0 var(--pink),0 0 34px v
 
 /* plakat szefa */
 .boss-text{min-width:0}
-.poster{position:relative;width:100%;max-width:520px;margin-inline:auto;aspect-ratio:2/3;overflow:hidden;isolation:isolate;container-type:inline-size;border:6px solid var(--paper);box-shadow:0 30px 60px rgba(0,0,0,.6),12px 12px 0 var(--pink);transition:transform .2s ease-out,box-shadow .25s}
-.poster:hover{box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 44px rgba(255,79,126,.7),12px 12px 0 var(--pink)}
-.poster img{position:absolute;display:block;max-width:none}
-.poster .poster-bg{inset:0;width:100%;height:100%;object-fit:cover}
-.poster-title{position:absolute;inset:4cqw 0 auto;text-align:center;font-family:var(--display);text-transform:uppercase;line-height:1.08;max-width:none}
-.poster-title span{display:block;font-size:12cqw;text-shadow:0 1cqw 3cqw rgba(3,9,16,.8)}
-.poster-title span+span{font-size:23cqw;color:var(--gold);text-shadow:.7cqw .7cqw 0 var(--pink),0 2cqw 5cqw rgba(3,9,16,.8)}
-.poster .poster-hero{width:63%;height:auto;left:27%;bottom:11%;filter:drop-shadow(0 2cqw 4cqw rgba(3,9,16,.8))}
-.poster .poster-dog{height:auto;filter:drop-shadow(0 1cqw 3cqw rgba(3,9,16,.85))}
-.poster .lab{width:60%;left:-3%;bottom:13%}
-.poster .collie{width:43%;right:-4%;bottom:9.5%}
-.poster figcaption{position:absolute;inset:auto 0 0;text-align:center;padding:12cqw 4cqw 3.5cqw;background:linear-gradient(transparent,rgba(6,14,22,.92) 52%)}
-.poster figcaption strong{display:block;font:400 10cqw/1.15 var(--display);text-transform:uppercase;text-shadow:0 .5cqw 0 var(--pink)}
-.poster figcaption span{font-weight:700;font-size:max(14px,4.4cqw);color:var(--gold)}
-.poster .grain{inset:0;opacity:.4}
+
+@media (max-width:600px){
+  #szef.wrap{padding-inline:10px}
+  #szef .boss-text{padding-inline:10px}
+}
+
+/* ===== ilustracja na samej górze (pokazana w całości, bez przycinania) ===== */
+.hero{display:block;min-height:0;padding-top:58px;overflow:visible}
+.hero::after{content:none}
+.hero-photo{display:block;width:min(100%,max(720px,calc((100svh - 230px) * 1600 / 1113)));height:auto;margin-inline:auto}
+.hero .hero-copy{padding-block:24px 8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 40px}
+.hero .hero-copy p{text-shadow:none;margin:0}
+.hero .hero-actions{margin:0}
+.boss{display:block;max-width:760px}
