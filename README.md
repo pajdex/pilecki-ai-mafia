@@ -22,3 +22,7 @@ Czysty HTML, CSS i JavaScript, bez budowania. Wystarczy otworzyć `index.html`. 
 - imię i nazwisko mentora, opis i cytat (sekcja „Szef” w `index.html`),
 - link do zapisów: podmień `href="#"` w przyciskach z klasą `join`,
 - treści przykładowe: misje, zasady i FAQ.
+
+## Zrzuty ekranu
+
+W folderze [`zrzuty/`](zrzuty/): wersja na telefon i na komputer.
