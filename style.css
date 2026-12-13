@@ -189,3 +189,12 @@ h1:hover span{text-shadow:3px 3px 0 var(--pink),6px 6px 0 var(--pink),9px 9px 0 
 @media (prefers-reduced-motion:reduce){
   .fx .loader,.trail,.reticle{display:none!important}
 }
+
+/* wąskie telefony: pasek musi się zmieścić w 320 px */
+@media (max-width:419px){
+  .hud{padding-inline:14px;gap:8px}
+  .brand,.hud-join{min-width:44px;font-size:1.2rem}
+  .wanted{gap:2px}
+  .wanted svg{width:19px;height:19px}
+  .count{margin-left:4px;font-size:1rem}
+}
