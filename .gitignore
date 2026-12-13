@@ -1,0 +1,5 @@
+node_modules/
+# Oryginalne zdjęcia nie trafiają do publicznego repo
+zdjecia/*
+!zdjecia/CZYTAJ.txt
+zrodla/

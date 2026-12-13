@@ -32,7 +32,7 @@
   addEventListener('keydown', finishLoading, { once: true });
 
   // Wejścia elementów przy przewijaniu
-  const revealed = $$('h2:not(.passed h2), .family-text, .panels li, .card, .boss-portrait, .boss > div:last-child, .rules li, .faq details, .final .btn');
+  const revealed = $$('h2:not(.passed h2), .family-text, .panels li, .card, .poster, .boss-text, .rules li, .faq details, .final .btn');
   const observer = new IntersectionObserver(entries => {
     entries.filter(e => e.isIntersecting).forEach((entry, i) => {
       entry.target.style.setProperty('--delay', `${i * 90}ms`);
@@ -42,21 +42,21 @@
   }, { threshold: 0.12 });
   revealed.forEach(el => { el.classList.add('reveal'); observer.observe(el); });
 
-  // Paralaksa miasta: mysz (komputer) i przewijanie (wszędzie)
+  // Paralaksa miasta: powolny ruch „kamery” za myszą i przy przewijaniu
   const hero = document.querySelector('.hero');
   const layers = $$('.hero [data-depth]');
   let px = 0, targetX = 0, frame = 0;
   function parallax() {
     frame = 0;
-    px += (targetX - px) * 0.08;
+    px += (targetX - px) * 0.028;
     const scroll = Math.min(scrollY, hero.offsetHeight);
     layers.forEach(layer => {
       const depth = Number(layer.dataset.depth);
-      const x = -px * depth;
-      const y = scroll * Math.max(0, 40 - depth) / 200; // dalsze warstwy zostają w tyle
-      layer.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
+      const x = -px * depth * 1.3;
+      const y = scroll * Math.max(0, 40 - depth) / 260; // dalsze warstwy zostają w tyle
+      layer.style.translate = `${x.toFixed(2)}px ${y.toFixed(2)}px`;
     });
-    if (Math.abs(targetX - px) > 0.002) queueParallax();
+    if (Math.abs(targetX - px) > 0.001) queueParallax();
   }
   function queueParallax() { if (!frame) frame = requestAnimationFrame(parallax); }
   addEventListener('scroll', queueParallax, { passive: true });
@@ -129,7 +129,7 @@
     if (e.pointerType === 'touch') return;
     reticle.style.translate = `${e.clientX}px ${e.clientY}px`;
     reticle.classList.add('visible');
-    reticle.classList.toggle('lock', Boolean(e.target.closest('a, button, summary, .card')));
+    reticle.classList.toggle('lock', Boolean(e.target.closest('a, button, summary, .card, .poster')));
     trail.push({ x: e.clientX, y: e.clientY, t: performance.now() });
     wake();
   }, { passive: true });
@@ -138,8 +138,8 @@
   $$('.join').forEach(link => link.addEventListener('click', () => dialog.append(canvas, reticle)));
   dialog.addEventListener('close', () => document.body.append(canvas, reticle));
 
-  // Karty misji przechylają się w 3D za kursorem
-  $$('.card').forEach(card => {
+  // Karty misji i plakat przechylają się w 3D za kursorem
+  $$('.card, .poster').forEach(card => {
     card.addEventListener('pointermove', e => {
       const box = card.getBoundingClientRect();
       const x = (e.clientX - box.left) / box.width;

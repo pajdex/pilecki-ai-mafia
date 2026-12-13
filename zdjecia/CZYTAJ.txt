@@ -1,0 +1,3 @@
+Tu wrzuć zdjęcie: zdjecia/mateusz.jpg (albo .png / .heic)
+Potem: npm run portret -- zdjecia/mateusz.jpg
+Pliki z tego folderu nie trafiają do repozytorium.

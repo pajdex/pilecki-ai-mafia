@@ -1,0 +1,13 @@
+{
+  "name": "pilecki-ai-mafia",
+  "private": true,
+  "description": "Narzędzia do grafik strony. Sama strona nie wymaga budowania.",
+  "scripts": {
+    "portret": "node narzedzia/portret.js",
+    "miasto": "node narzedzia/miasto.js"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.55.0",
+    "sharp": "^0.34.0"
+  }
+}
