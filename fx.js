@@ -32,7 +32,7 @@
   addEventListener('keydown', finishLoading, { once: true });
 
   // Wejścia elementów przy przewijaniu
-  const revealed = $$('h2:not(.passed h2), .family-text, .panels li, .card, .poster, .boss-text, .rules li, .faq details, .final .btn');
+  const revealed = $$('h2:not(.passed h2), .family-text, .panels li, .card, .boss-text, .rules li, .faq details, .final .btn');
   const observer = new IntersectionObserver(entries => {
     entries.filter(e => e.isIntersecting).forEach((entry, i) => {
       entry.target.style.setProperty('--delay', `${i * 90}ms`);
@@ -41,28 +41,6 @@
     });
   }, { threshold: 0.12 });
   revealed.forEach(el => { el.classList.add('reveal'); observer.observe(el); });
-
-  // Paralaksa miasta: powolny ruch „kamery” za myszą i przy przewijaniu
-  const hero = document.querySelector('.hero');
-  const layers = $$('.hero [data-depth]');
-  let px = 0, targetX = 0, frame = 0;
-  function parallax() {
-    frame = 0;
-    px += (targetX - px) * 0.028;
-    const scroll = Math.min(scrollY, hero.offsetHeight);
-    layers.forEach(layer => {
-      const depth = Number(layer.dataset.depth);
-      const x = -px * depth * 1.3;
-      const y = scroll * Math.max(0, 40 - depth) / 260; // dalsze warstwy zostają w tyle
-      layer.style.translate = `${x.toFixed(2)}px ${y.toFixed(2)}px`;
-    });
-    if (Math.abs(targetX - px) > 0.001) queueParallax();
-  }
-  function queueParallax() { if (!frame) frame = requestAnimationFrame(parallax); }
-  addEventListener('scroll', queueParallax, { passive: true });
-  if (finePointer) {
-    addEventListener('pointermove', e => { targetX = e.clientX / innerWidth - 0.5; queueParallax(); }, { passive: true });
-  }
 
   // Płótno na ślad kursora i iskry
   const canvas = document.querySelector('.trail');
