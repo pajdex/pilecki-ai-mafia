@@ -3,3 +3,8 @@ node_modules/
 zdjecia/*
 !zdjecia/CZYTAJ.txt
 zrodla/
+
+# sekrety
+.env
+.env.*
+!.env.example
